@@ -1,0 +1,122 @@
+// Row: Arabic|English|price|Arabic description|English description
+// Price: 50 = fixed, 80-150 = range, 250+ = starting from, 10n = per nail
+const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات الشعر|Hair Services',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows',makeup:'المكياج والحناء|Makeup & Henna'};
+// [filter, title, note, rows, keywords, premium]
+const C=[
+['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.\nواكس الجسم كامل لا يشمل الوجه.|Available for all skin types, including sensitive skin.\nFull body waxing does NOT include the face.',`نصف اليد|Half Arm|50
+اليد كاملة|Full Arm|100
+نصف الساق|Half Leg|70
+الساق كاملة|Full Leg|140
+واكس الوجه|Face Waxing|80
+واكس الظهر كامل|Full Back Waxing|100
+واكس البطن كامل|Full Abdomen Waxing|100
+واكس الابط|Underarm Waxing|50
+واكس الجسم كامل|Full Body Waxing|400|لا يشمل الوجه|Face not included`,'شمع ازالة الشعر hair removal'],
+['wax','التشقير|Bleaching','',`تشقير الحواجب|Eyebrow Bleaching|50
+صبغ الحواجب|Eyebrow Tinting|50
+تشقير الوجه والحواجب|Face & Eyebrow Bleaching|100
+تشقير الجسم كامل (بدون الوجه)|Full Body Bleaching (excluding face)|400`],
+['thread','الخيط|Threading','',`خيط الشارب|Upper Lip Threading|39
+خيط الوجه كامل|Full Face Threading|80`],
+['nails','البديكير والمنيكير|Manicure & Pedicure','خدمات المنيكير والبديكير للرجال متوفرة.|Men’s manicure and pedicure services are available.',`باكج منيكير وبديكير عادي|Regular Manicure & Pedicure Package|250
+بديكير عادي (القدمين)|Regular Pedicure (both feet)|150
+منيكير عادي (اليدين)|Regular Manicure (both hands)|100
+طلاء اظافر عادي لليدين|Regular Nail Polish (hands)|20
+طلاء اظافر عادي للقدمين|Regular Nail Polish (feet)|20
+طلاء جلّيش لليدين|Gelish Nail Polish (hands)|100
+طلاء جلّيش للقدمين|Gelish Nail Polish (feet)|100
+فرنش منيكير (اليدين)|French Manicure (hands)|40
+فرنش بديكير (القدمين)|French Pedicure (feet)|40
+هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
+تركيب اظافر عادي|Regular Nail Extensions|100
+رسم على الاظافر|Nail Art|15
+علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
+علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
+علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
+['nails','الباقات الفاخرة|Special Luxury Manicure & Pedicure','',
+[['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${a}|${e} Manicure & Pedicure|${x}\nبديكير ${a}|${e} Pedicure|${y}\nمنيكير ${a}|${e} Manicure|${z}`).join('\n')+`
+بديكير فوتلوجيكس العلاجي|Footlogix Therapeutic Pedicure|200
+منيكير وبديكير للرجال|Men's Manicure & Pedicure|300|متوفر للرجال|Available for men`,'اظافر مناكير nails luxury',1],
+['face','الفيشيال|Facial Treatments','متوفر للنساء والرجال.|Available for both women and men.',`فيشيال كامل|Full Facial|500|تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Deep cleansing and removal of whiteheads and blackheads
+ميني فيشيال سريع|Mini Express Facial|350
+فيشيال الظهر|Back Facial|350`,'بشرة وجه skin'],
+['hair','خدمات الشعر|Hair Services','',`تسريحات الشعر|Hairstyles|250-350+
+حشوة لتكثيف الشعر|Hair Padding / Volume Filling|50
+قصات ستايل|Style Haircuts|80-150
+قص شعر الاطفال|Children's Haircuts|40-100
+تشذيب اطراف الشعر|Hair Trimming|50
+قص الغرة|Bangs Haircut|49
+سشوار|Blow Dry|80-300+
+صبغ جذور الشعر|Root Hair Coloring|250+
+هايلايت|Highlights|250+
+سحب لون الشعر|Hair Color Removal / Bleaching|350+
+رنساج (تونر)|Hair Rinsage / Color Toner|150-350|وهو توحيد لون الشعر.|Used to unify and balance hair color.
+حمام زيت علاجي|Therapeutic Oil Bath|150
+علاجات طبيعية عضوية للشعر|Natural Organic Hair Treatments|150
+حناء علاجية للشعر|Therapeutic Hair Henna|150-350|حسب طول الشعر|Depending on hair length`,'قص صبغة haircut color'],
+['treat','علاجات الشعر|Hair Treatments','المورمو هو الاكثر طلباً لعلاجات الشعر.|Mormo is our most requested hair treatment.',`علاج فروة الراس المعرضة للقشرة|Treatment for dandruff-prone scalp|250-500|سعر الجلسة|Price per session
+علاج فروة الراس الدهنية|Treatment for oily scalp|250-500|سعر الجلسة|Price per session
+علاج تساقط الشعر|Treatment for hair loss|250-500|سعر الجلسة|Price per session
+علاج الشعر التالف والمتقصف والضعيف جداً|Treatment for damaged, split and severely weakened hair|250-500|سعر الجلسة|Price per session
+علاج شوارزكوف|Schwarzkopf Treatment|300
+علاج لوريال|L'Oréal Treatment|250
+غسيل شعر عادي|Regular Hair Wash|100
+غسيل شعر خاص|Special Hair Wash|150
+سكراب الشعر|Hair Scrub|200
+ديتوكس الشعر|Hair Detox|350
+بروتين الشعر|Hair Protein Treatment|700+|المنتج المتوفر لدينا قوي جداً، خالي من اي روائح، ويوجد بروتين خاص للاطفال.|Our available protein treatment is fragrance-free. A special protein treatment for children is also available.`,'مورمو Mormo'],
+['massage','انواع المساج|Massage','مدة المساج الاساسية: 60 دقيقة (مساج الفنتوزا: ساعة ونصف).\nلا يوجد مساج للجسم كامل مدته 30 دقيقة.|Standard massage duration: 60 minutes (Ventosa: 90 minutes).\nThere is no 30-minute full-body massage.',`مساج ريلاكس عادي|Regular Relax Massage|280
+مساج الاحجار البركانية الساخنة|Hot Volcanic Stone Massage|330
+المساج الليمفاوي|Lymphatic Massage|330|يفضّل عمل عدة جلسات، حيث انه لا تظهر النتيجة من جلسة واحدة، فهو مساج علاجي بحت.|Multiple sessions are recommended by the spa, as results may not be apparent after just one session.
+مساج التقشير|Exfoliating Massage|330
+المساج التايلندي بالاعشاب الساخنة|Thai Hot Herbal Massage|380|هو مساج علاجي 100%.|A traditional therapeutic-style massage using warm herbal compresses.
+مساج ازالة سوائل الجسم|Body Fluid Removal Massage|330
+مساج الحامل|Pregnancy Massage|330
+مساج تحفيز الولادة|Labor Stimulation Massage|330
+مساج ما بعد الولادة|Postnatal Massage|330|تستطيع الوالدة ان تبدا بعمل مساج الولادة من بعد الولادة باسبوع. يشمل المساج الجسم كامل وليس فقط منطقة الرحم، لان المراة يكون جسمها منهكاً من اثر الولادة.|Postnatal massage service is offered from one week after delivery, according to the spa's provided service description. The treatment focuses on the body as a whole.
+مساج اروما|Aroma Massage|330
+المساج الرياضي|Sports Massage|330
+مساج السيلوليت والتنحيف|Cellulite & Slimming Massage|330
+مساج الفنتوزا العلاجي|Therapeutic Ventosa Massage|450|مساج الفنتوازا المعالج. مدة المساج ساعة ونصف. مساج علاجي بحت.|Therapeutic Ventosa Massage — 90 minutes.
+مساج لاي جزء من الجسم|Any Individual Body Part Massage|180|المدة: 30 دقيقة|Duration: 30 minutes`,'تدليك'],
+['bath','الحمامات المغربية|Moroccan Baths','',String.raw`الحمام المغربي الخاص|Special Moroccan Bath|350|يشمل 3 خلطات للجسم|Includes 3 body mixtures
+حمام العروس|Bridal Bath|500|تنظيف عميق للبشرة\nماسكات للجسم والبشرة\nزيوت للتفتيح والترطيب والنضارة\n7 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر|Deep skin cleansing\nBody and skin masks\nBrightening, moisturizing and radiance oils\n7 body mixtures\n3 facial masks\n1 hair mask
+الحمام الملكي|Royal Bath|700|10 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر\nمساج خفيف اثناء وضع الخلطات\nلوشن للجسم كامل بعد الحمام\nسشوار للشعر بعد الحمام|10 body mixtures\n3 facial masks\n1 hair mask\nLight massage during the application of mixtures\nFull-body lotion after the bath\nHair blow-dry after the bath
+الليفة المغربية الاصلية|Original Moroccan Loofah|50|متوفرة لدينا الليفة المغربية الاصلية التي تدوم لديك لعدة سنوات.|Authentic Moroccan exfoliating loofah, designed for long-lasting use.`,'حمام مغربي hammam'],
+['lash','الرموش والحواجب|Eyelashes & Eyebrows','',`رفع الرموش|Eyelash Lifting|350
+رفع الحواجب|Eyebrow Lifting|350
+تركيب رموش اسبوعي|Weekly Eyelash Extensions|150
+تركيب رموش شهري|Monthly Eyelash Extensions|300-350`],
+['makeup','المكياج والحناء|Makeup & Henna','',`مكياج|Makeup|500
+الدلكة السودانية|Sudanese Dalkah|500|حمام متكامل من خمس خطوات.|Full bath experience consisting of five steps.
+حناء اليد|Hand Henna|100+`]];
+const T={home:'الرئيسية|Home',services:'خدماتنا|Services',about:'من نحن|About Us',contact:'تواصلي معنا|Contact',h1:'لانكِ تستحقين عناية استثنائية|Because You Deserve Exceptional Care',intro:'اكتشفي عالم اروما من العناية والاسترخاء، حيث تجتمع التفاصيل الراقية مع لمسات من الجمال.|Discover the world of Aroma, where exceptional beauty treatments, relaxation, and luxurious care come together.',explore:'استكشفي خدماتنا|Explore Our Services',book:'احجزي موعدك|Book an Appointment',menu:'قائمة الخدمات والاسعار|Services & Price List',empty:'لم نجد خدمة مطابقة. جرّبي كلمة اخرى او اختاري «كل الخدمات».|No matching service. Try another word or choose “All Services”.',
+tax:'لطفاً وليس امراً: الاسعار ثابتة منعاً للاحراج.\nالاسعار لا تشمل قيمة الضريبة المضافة ولا التوصيل.\nيرجى اضافة 5% للضريبة.|Kindly note: All prices are fixed to avoid any inconvenience.\nPrices exclude VAT and delivery charges.\nAn additional 5% VAT applies.',
+aboutH:'تجربة اروما|The Aroma Experience',aboutP:'كما يسعدنا بتوفير العوامل التي تساعد على استرخاء العميلة: الشموع، الروائح العطرة، والاضاءات الهادئة الخفيفة.\nنسعى لخدمة الزبائن باقصى معايير الجودة، وذلك بارقى المنتجات العالمية التي تناسب زبائننا الكرام.\nنضمن لكم جودة العمل باذن الله.|We are delighted to create a relaxing atmosphere for our clients through candles, beautiful fragrances, and soft ambient lighting.\nWe strive to serve our clients with the highest standards of quality, using carefully selected international products.\nYour satisfaction and experience are important to us.',
+insta:'تابعينا على انستغرام للاطلاع على احدث خدماتنا وعروضنا.|Follow us on Instagram for our latest services and updates.'};
+const V='🕯 الشموع|🕯 Candles,❀ الروائح العطرة|❀ Fragrances,☾ اجواء الاسترخاء|☾ Relaxing atmosphere,✦ منتجات راقية|✦ Premium products,♡ عناية احترافية|♡ Professional care'.split(',');
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+let L=0,cat='all';
+const t=s=>s.split('|')[L];
+const norm=s=>s.toLowerCase().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640'’]/g,'').replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u0626]/g,'\u064A').replace(/\u0624/g,'\u0648').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660);
+const wa=m=>'https://wa.me/971544450244'+(m?'?text='+encodeURIComponent(m):'');
+const money=(p,k=1)=>{const from=p.includes('+');let s=p.replace(/[+n]/g,'').split('-').map(n=>+(n*k).toFixed(2)).join(L?'–':' الى ');return(from?(L?'From ':'يبدا من '):'')+s+(L?' AED':' درهم')+(p.includes('n')?(L?' per nail':' للظفر'):'')};
+function item(row){const[a,e,p,da,de]=row.split('|'),n=L?e:a,d=(L?de:da)||'';
+return`<article class="item"><div class="top"><span>${n}</span><span class="price">${money(p)}</span></div><div class="desc">${d.replace(/\\n/g,'\n')}</div><div class="acts"><button class="calc" aria-expanded="false">${L?'With VAT':'مع الضريبة'}</button></div><div class="vat" hidden>${L?'Price':'السعر'}: ${money(p)}<br>${L?'VAT (5%)':'الضريبة (5%)'}: ${money(p,.05)}<br><b>${L?'Total':'الاجمالي'}: ${money(p,1.05)}</b></div></article>`}
+function list(){const words=norm($('#q').value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,''));
+const html=C.map(([f,title,note,rows,keys='',lux])=>{if(cat!='all'&&cat!=f)return'';
+const found=rows.split('\n').filter(r=>{const h=norm([r,title,F[f],keys].join(' '));return words.every(w=>h.includes(w))});
+return found.length?`<div class="cat fade${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(note)}</p>`:''}<div class="items">${found.map(item).join('')}</div></div>`:''}).join('');
+$('#list').innerHTML=html;$('#empty').hidden=!!html;$('#clear').hidden=!$('#q').value}
+function render(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';
+$$('[data-t]').forEach(x=>x.textContent=t(T[x.dataset.t]));
+$('#lang').textContent=L?'AR':'EN';$('#q').placeholder=L?'Search for a service':'ابحثي عن خدمة';$('#q').setAttribute('aria-label',$('#q').placeholder);$('#clear').textContent=L?'Clear':'مسح';
+$('#filters').innerHTML=Object.keys(F).map(k=>`<button data-f="${k}" class="${k==cat?'on':''}" aria-pressed="${k==cat}">${t(F[k])}</button>`).join('');
+$('#values').innerHTML=V.map(v=>`<li>${t(v)}</li>`).join('');
+$$('.wa').forEach(a=>{a.href=wa(L?'Hello Aroma Spa, I would like to book an appointment.':'مرحباً اروما سبا، ارغب بحجز موعد.');a.target='_blank';a.rel='noopener'});list()}
+$('#lang').onclick=()=>{L=1-L;render();document.body.classList.remove('fade');void document.body.offsetWidth;$('main').classList.add('fade')};
+$('#q').oninput=list;$('#clear').onclick=()=>{$('#q').value='';list();$('#q').focus()};
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.f;$$('#filters button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});list()};
+$('#list').onclick=e=>{const b=e.target.closest('.calc');if(!b)return;const v=b.closest('.item').querySelector('.vat');v.hidden=!v.hidden;b.setAttribute('aria-expanded',!v.hidden)};
+render();
+if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')));$$('.reveal').forEach(x=>o.observe(x))}else $$('.reveal').forEach(x=>x.classList.add('seen'));
