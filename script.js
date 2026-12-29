@@ -29,7 +29,7 @@ const C=[
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
 تركيب اظافر عادي|Regular Nail Extensions|120
-Nail Polish\ رسم على الاظافر Nail Polish|15
+رسم على الاظافر (Nail Polish)|Nail Polish|15
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
@@ -108,22 +108,4 @@ if(!listEl)return;
 const words=qEl?norm(qEl.value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,'')):[];
 const html=C.map(([f,title,note,rows,keys='',lux])=>{if(cat!='all'&&cat!=f)return'';
 const found=rows.split('\n').filter(r=>{const h=norm([r,title,F[f],keys].join(' '));return words.every(w=>h.includes(w))});
-return found.length?`<div class="cat${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(note)}</p>`:''}<div class="items">${found.map(item).join('')}</div></div>`:''}).join('');
-listEl.innerHTML=html;
-if(emptyEl)emptyEl.hidden=!!html;
-if(clearEl)clearEl.hidden=!(qEl&&qEl.value)}
-function render(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';
-$$('[data-t]').forEach(x=>{if(T[x.dataset.t])x.textContent=t(T[x.dataset.t])});
-if($('#lang'))$('#lang').textContent=L?'AR':'EN';
-if($('#q')){$('#q').placeholder=L?'Search for a service':'ابحثي عن خدمة';$('#q').setAttribute('aria-label',$('#q').placeholder)}
-if($('#clear'))$('#clear').textContent=L?'Clear':'مسح';
-if($('#filters'))$('#filters').innerHTML=Object.keys(F).map(k=>`<button data-f="${k}" class="${k==cat?'on':''}" aria-pressed="${k==cat}">${t(F[k])}</button>`).join('');
-if($('#values'))$('#values').innerHTML=V.map(v=>`<li>${t(v)}</li>`).join('');
-$$('.wa').forEach(a=>{a.href=wa(L?'Hello Aroma Spa, I would like to book an appointment.':'مرحباً اروما سبا، ارغب بحجز موعد.');a.target='_blank';a.rel='noopener'});list()}
-if($('#lang'))$('#lang').onclick=()=>{L=1-L;render();document.body.classList.remove('fade');void document.body.offsetWidth;if($('main'))$('main').classList.add('fade')};
-if($('#q'))$('#q').oninput=list;
-if($('#clear'))$('#clear').onclick=()=>{$('#q').value='';list();$('#q').focus()};
-if($('#filters'))$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.f;$$('#filters button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});list()};
-if($('#list'))$('#list').onclick=e=>{const b=e.target.closest('.calc');if(!b)return;const v=b.closest('.item').querySelector('.vat');v.hidden=!v.hidden;b.setAttribute('aria-expanded',!v.hidden)};
-render();
-if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');o.unobserve(e.target)}}),{threshold:0.01});$$('.reveal').forEach(x=>{o.observe(x);const r=x.getBoundingClientRect();if(r.top<window.innerHeight)x.classList.add('seen')})}else $$('.reveal').forEach(x=>x.classList.add('seen'));
+return found.length?`<div class="cat${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(
