@@ -4,7 +4,6 @@ const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقي
 // [filter, title, note, rows, keywords, premium]
 const C=[
 ['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.|Available for all skin types, including sensitive skin.',`نصف اليد|Half Arm|50
-
 اليد كاملة|Full Arm|200
 نصف الساق|Half Leg|70
 الساق كاملة|Full Leg|140
@@ -104,20 +103,27 @@ const wa=m=>'https://wa.me/971544450244'+(m?'?text='+encodeURIComponent(m):'');
 const money=(p,k=1)=>{const from=p.includes('+');let s=p.replace(/[+n]/g,'').split('-').map(n=>+(n*k).toFixed(2)).join(L?'–':' الى ');return(from?(L?'From ':'يبدا من '):'')+s+(L?' AED':' درهم')+(p.includes('n')?(L?' per nail':' للظفر'):'')};
 function item(row){const[a,e,p,da,de]=row.split('|'),n=L?e:a,d=(L?de:da)||'';
 return`<article class="item"><div class="top"><span>${n}</span><span class="price">${money(p)}</span></div><div class="desc">${d.replace(/\\n/g,'\n')}</div><div class="acts"><button class="calc" aria-expanded="false">${L?'With VAT':'مع الضريبة'}</button></div><div class="vat" hidden>${L?'Price':'السعر'}: ${money(p)}<br>${L?'VAT (5%)':'الضريبة (5%)'}: ${money(p,.05)}<br><b>${L?'Total':'الاجمالي'}: ${money(p,1.05)}</b></div></article>`}
-function list(){const words=norm($('#q').value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,''));
+function list(){const qEl=$('#q'),listEl=$('#list'),emptyEl=$('#empty'),clearEl=$('#clear');
+if(!listEl)return;
+const words=qEl?norm(qEl.value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,'')):[];
 const html=C.map(([f,title,note,rows,keys='',lux])=>{if(cat!='all'&&cat!=f)return'';
 const found=rows.split('\n').filter(r=>{const h=norm([r,title,F[f],keys].join(' '));return words.every(w=>h.includes(w))});
-return found.length?`<div class="cat fade${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(note)}</p>`:''}<div class="items">${found.map(item).join('')}</div></div>`:''}).join('');
-$('#list').innerHTML=html;$('#empty').hidden=!!html;$('#clear').hidden=!$('#q').value}
+return found.length?`<div class="cat${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(note)}</p>`:''}<div class="items">${found.map(item).join('')}</div></div>`:''}).join('');
+listEl.innerHTML=html;
+if(emptyEl)emptyEl.hidden=!!html;
+if(clearEl)clearEl.hidden=!(qEl&&qEl.value)}
 function render(){const d=document.documentElement;d.lang=L?'en':'ar';d.dir=L?'ltr':'rtl';
-$$('[data-t]').forEach(x=>x.textContent=t(T[x.dataset.t]));
-$('#lang').textContent=L?'AR':'EN';$('#q').placeholder=L?'Search for a service':'ابحثي عن خدمة';$('#q').setAttribute('aria-label',$('#q').placeholder);$('#clear').textContent=L?'Clear':'مسح';
-$('#filters').innerHTML=Object.keys(F).map(k=>`<button data-f="${k}" class="${k==cat?'on':''}" aria-pressed="${k==cat}">${t(F[k])}</button>`).join('');
-$('#values').innerHTML=V.map(v=>`<li>${t(v)}</li>`).join('');
+$$('[data-t]').forEach(x=>{if(T[x.dataset.t])x.textContent=t(T[x.dataset.t])});
+if($('#lang'))$('#lang').textContent=L?'AR':'EN';
+if($('#q')){$('#q').placeholder=L?'Search for a service':'ابحثي عن خدمة';$('#q').setAttribute('aria-label',$('#q').placeholder)}
+if($('#clear'))$('#clear').textContent=L?'Clear':'مسح';
+if($('#filters'))$('#filters').innerHTML=Object.keys(F).map(k=>`<button data-f="${k}" class="${k==cat?'on':''}" aria-pressed="${k==cat}">${t(F[k])}</button>`).join('');
+if($('#values'))$('#values').innerHTML=V.map(v=>`<li>${t(v)}</li>`).join('');
 $$('.wa').forEach(a=>{a.href=wa(L?'Hello Aroma Spa, I would like to book an appointment.':'مرحباً اروما سبا، ارغب بحجز موعد.');a.target='_blank';a.rel='noopener'});list()}
-$('#lang').onclick=()=>{L=1-L;render();document.body.classList.remove('fade');void document.body.offsetWidth;$('main').classList.add('fade')};
-$('#q').oninput=list;$('#clear').onclick=()=>{$('#q').value='';list();$('#q').focus()};
-$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.f;$$('#filters button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});list()};
-$('#list').onclick=e=>{const b=e.target.closest('.calc');if(!b)return;const v=b.closest('.item').querySelector('.vat');v.hidden=!v.hidden;b.setAttribute('aria-expanded',!v.hidden)};
+if($('#lang'))$('#lang').onclick=()=>{L=1-L;render();document.body.classList.remove('fade');void document.body.offsetWidth;if($('main'))$('main').classList.add('fade')};
+if($('#q'))$('#q').oninput=list;
+if($('#clear'))$('#clear').onclick=()=>{$('#q').value='';list();$('#q').focus()};
+if($('#filters'))$('#filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.f;$$('#filters button').forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});list()};
+if($('#list'))$('#list').onclick=e=>{const b=e.target.closest('.calc');if(!b)return;const v=b.closest('.item').querySelector('.vat');v.hidden=!v.hidden;b.setAttribute('aria-expanded',!v.hidden)};
 render();
-if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('seen')));$$('.reveal').forEach(x=>o.observe(x))}else $$('.reveal').forEach(x=>x.classList.add('seen'));
+if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');o.unobserve(e.target)}}),{threshold:0.01});$$('.reveal').forEach(x=>{o.observe(x);const r=x.getBoundingClientRect();if(r.top<window.innerHeight)x.classList.add('seen')})}else $$('.reveal').forEach(x=>x.classList.add('seen'));
