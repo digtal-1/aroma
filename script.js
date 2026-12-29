@@ -4,7 +4,7 @@ const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقي
 // [filter, title, note, rows, keywords, premium]
 const C=[
 ['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.|Available for all skin types, including sensitive skin.',`نصف اليد|Half Arm|50
-اليد كاملة|Full Arm|200
+اليد كاملة|Full Arm|100
 نصف الساق|Half Leg|70
 الساق كاملة|Full Leg|140
 واكس الوجه|Face Waxing|80
