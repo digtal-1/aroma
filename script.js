@@ -4,7 +4,7 @@ const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقي
 // [filter, title, note, rows, keywords, premium]
 const C=[
 ['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.|Available for all skin types, including sensitive skin.',`نصف اليد|Half Arm|50
-اليد كاملة|Full Arm|200
+اليد كاملة|Full Arm|100
 نصف الساق|Half Leg|70
 الساق كاملة|Full Leg|140
 واكس الوجه|Face Waxing|80
@@ -28,8 +28,8 @@ const C=[
 فرنش منيكير (اليدين)|French Manicure (hands)|45
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
-تركيب اظافر عادي|Regular Nail Extensions|100
-رسم على الاظافر|Nail Art|15
+تركيب اظافر عادي|Regular Nail Extensions|120
+Nail Polish\ رسم على الاظافر Nail Polish|15
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
