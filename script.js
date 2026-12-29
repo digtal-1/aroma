@@ -34,7 +34,7 @@ const C=[
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
 ['nails','الباقات الفاخرة|Special Luxury Manicure & Pedicure','',
-[['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${a}|${e} Manicure & Pedicure|${x}\nبديكير ${a}|${e} Pedicure|${y}\nمنيكير ${a}|${e} Manicure|${z}`).join('\n')+`
+[['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${a}|${e} Manicure & Pedicure\vert{}${x}\nبديكير ${a}\vert{}${e} Pedicure|${y}\nمنيكير ${a}|${e} Manicure\vert{}${z}`).join('\n')+`
 بديكير فوتلوجيكس العلاجي|Footlogix Therapeutic Pedicure|200
 منيكير وبديكير للرجال|Men's Manicure & Pedicure|300|متوفر للرجال|Available for men`,'اظافر مناكير nails luxury',1],
 ['face','الفيشيال|Facial Treatments','متوفر للنساء والرجال.|Available for both women and men.',`فيشيال كامل|Full Facial|500|تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Deep cleansing and removal of whiteheads and blackheads
@@ -67,45 +67,4 @@ const C=[
 بروتين الشعر|Hair Protein Treatment|700+|المنتج المتوفر لدينا قوي جداً، خالي من اي روائح، ويوجد بروتين خاص للاطفال.|Our available protein treatment is fragrance-free. A special protein treatment for children is also available.`,'مورمو Mormo'],
 ['massage','انواع المساج|Massage','مدة المساج الاساسية: 60 دقيقة (مساج الفنتوزا: ساعة ونصف).\nلا يوجد مساج للجسم كامل مدته 30 دقيقة.|Standard massage duration: 60 minutes (Ventosa: 90 minutes).\nThere is no 30-minute full-body massage.',`مساج ريلاكس عادي|Regular Relax Massage|280
 مساج الاحجار البركانية الساخنة|Hot Volcanic Stone Massage|330
-المساج الليمفاوي|Lymphatic Massage|330|يفضّل عمل عدة جلسات، حيث انه لا تظهر النتيجة من جلسة واحدة، فهو مساج علاجي بحت.|Multiple sessions are recommended by the spa, as results may not be apparent after just one session.
-مساج التقشير|Exfoliating Massage|330
-المساج التايلندي بالاعشاب الساخنة|Thai Hot Herbal Massage|380|هو مساج علاجي 100%.|A traditional therapeutic-style massage using warm herbal compresses.
-مساج ازالة سوائل الجسم|Body Fluid Removal Massage|330
-مساج الحامل|Pregnancy Massage|330
-مساج تحفيز الولادة|Labor Stimulation Massage|330
-مساج ما بعد الولادة|Postnatal Massage|330|تستطيع الوالدة ان تبدا بعمل مساج الولادة من بعد الولادة باسبوع. يشمل المساج الجسم كامل وليس فقط منطقة الرحم، لان المراة يكون جسمها منهكاً من اثر الولادة.|Postnatal massage service is offered from one week after delivery, according to the spa's provided service description. The treatment focuses on the body as a whole.
-مساج اروما|Aroma Massage|330
-المساج الرياضي|Sports Massage|330
-مساج السيلوليت والتنحيف|Cellulite & Slimming Massage|330
-مساج الفنتوزا العلاجي|Therapeutic Ventosa Massage|450|مساج الفنتوازا المعالج. مدة المساج ساعة ونصف. مساج علاجي بحت.|Therapeutic Ventosa Massage — 90 minutes.
-مساج لاي جزء من الجسم|Any Individual Body Part Massage|180|المدة: 30 دقيقة|Duration: 30 minutes`,'تدليك'],
-['bath','الحمامات المغربية|Moroccan Baths','',String.raw`الحمام المغربي الخاص|Special Moroccan Bath|350|يشمل 3 خلطات للجسم|Includes 3 body mixtures
-حمام العروس|Bridal Bath|500|تنظيف عميق للبشرة\nماسكات للجسم والبشرة\nزيوت للتفتيح والترطيب والنضارة\n7 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر|Deep skin cleansing\nBody and skin masks\nBrightening, moisturizing and radiance oils\n7 body mixtures\n3 facial masks\n1 hair mask
-الحمام الملكي|Royal Bath|700|10 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر\nمساج خفيف اثناء وضع الخلطات\nلوشن للجسم كامل بعد الحمام\nسشوار للشعر بعد الحمام|10 body mixtures\n3 facial masks\n1 hair mask\nLight massage during the application of mixtures\nFull-body lotion after the bath\nHair blow-dry after the bath
-الليفة المغربية الاصلية|Original Moroccan Loofah|50|متوفرة لدينا الليفة المغربية الاصلية التي تدوم لديك لعدة سنوات.|Authentic Moroccan exfoliating loofah, designed for long-lasting use.`,'حمام مغربي hammam'],
-['lash','الرموش والحواجب|Eyelashes & Eyebrows','',`رفع الرموش|Eyelash Lifting|350
-رفع الحواجب|Eyebrow Lifting|350
-تركيب رموش اسبوعي|Weekly Eyelash Extensions|150
-تركيب رموش شهري|Monthly Eyelash Extensions|300-350`],
-['makeup','المكياج والحناء|Makeup & Henna','',`مكياج|Makeup|500
-الدلكة السودانية|Sudanese Dalkah|500|حمام متكامل من خمس خطوات.|Full bath experience consisting of five steps.
-حناء اليد|Hand Henna|100+`]];
-const T={home:'الرئيسية|Home',services:'خدماتنا|Services',about:'من نحن|About Us',contact:'تواصلي معنا|Contact',h1:'لانكِ تستحقين عناية استثنائية|Because You Deserve Exceptional Care',intro:'اكتشفي عالم اروما من العناية والاسترخاء، حيث تجتمع التفاصيل الراقية مع لمسات من الجمال.|Discover the world of Aroma, where exceptional beauty treatments, relaxation, and luxurious care come together.',explore:'استكشفي خدماتنا|Explore Our Services',book:'احجزي موعدك|Book an Appointment',menu:'قائمة الخدمات والاسعار|Services & Price List',empty:'لم نجد خدمة مطابقة. جرّبي كلمة اخرى او اختاري «كل الخدمات».|No matching service. Try another word or choose “All Services”.',
-tax:'لطفاً وليس امراً: الاسعار ثابتة منعاً للاحراج.\nالاسعار لا تشمل قيمة الضريبة المضافة ولا التوصيل.\nيرجى اضافة 5% للضريبة.|Kindly note: All prices are fixed to avoid any inconvenience.\nPrices exclude VAT and delivery charges.\nAn additional 5% VAT applies.',
-aboutH:'تجربة اروما|The Aroma Experience',aboutP:'كما يسعدنا بتوفير العوامل التي تساعد على استرخاء العميلة: الشموع، الروائح العطرة، والاضاءات الهادئة الخفيفة.\nنسعى لخدمة الزبائن باقصى معايير الجودة، وذلك بارقى المنتجات العالمية التي تناسب زبائننا الكرام.\nنضمن لكم جودة العمل باذن الله.|We are delighted to create a relaxing atmosphere for our clients through candles, beautiful fragrances, and soft ambient lighting.\nWe strive to serve our clients with the highest standards of quality, using carefully selected international products.\nYour satisfaction and experience are important to us.',
-insta:'تابعينا على انستغرام للاطلاع على احدث خدماتنا وعروضنا.|Follow us on Instagram for our latest services and updates.'};
-const V='🕯 الشموع|🕯 Candles,❀ الروائح العطرة|❀ Fragrances,☾ اجواء الاسترخاء|☾ Relaxing atmosphere,✦ منتجات راقية|✦ Premium products,♡ عناية احترافية|♡ Professional care'.split(',');
-const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
-let L=0,cat='all';
-const t=s=>s.split('|')[L];
-const norm=s=>s.toLowerCase().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640'’]/g,'').replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u0626]/g,'\u064A').replace(/\u0624/g,'\u0648').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660);
-const wa=m=>'https://wa.me/971544450244'+(m?'?text='+encodeURIComponent(m):'');
-const money=(p,k=1)=>{const from=p.includes('+');let s=p.replace(/[+n]/g,'').split('-').map(n=>+(n*k).toFixed(2)).join(L?'–':' الى ');return(from?(L?'From ':'يبدا من '):'')+s+(L?' AED':' درهم')+(p.includes('n')?(L?' per nail':' للظفر'):'')};
-function item(row){const[a,e,p,da,de]=row.split('|'),n=L?e:a,d=(L?de:da)||'';
-return`<article class="item"><div class="top"><span>${n}</span><span class="price">${money(p)}</span></div><div class="desc">${d.replace(/\\n/g,'\n')}</div><div class="acts"><button class="calc" aria-expanded="false">${L?'With VAT':'مع الضريبة'}</button></div><div class="vat" hidden>${L?'Price':'السعر'}: ${money(p)}<br>${L?'VAT (5%)':'الضريبة (5%)'}: ${money(p,.05)}<br><b>${L?'Total':'الاجمالي'}: ${money(p,1.05)}</b></div></article>`}
-function list(){const qEl=$('#q'),listEl=$('#list'),emptyEl=$('#empty'),clearEl=$('#clear');
-if(!listEl)return;
-const words=qEl?norm(qEl.value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,'')):[];
-const html=C.map(([f,title,note,rows,keys='',lux])=>{if(cat!='all'&&cat!=f)return'';
-const found=rows.split('\n').filter(r=>{const h=norm([r,title,F[f],keys].join(' '));return words.every(w=>h.includes(w))});
-return found.length?`<div class="cat${lux?' lux':''}"><h3>${t(title)}</h3>${note?`<p class="note" style="white-space:pre-line">${t(
+المساج الليمفاوي|Lymph
