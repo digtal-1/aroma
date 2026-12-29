@@ -3,7 +3,8 @@
 const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات الشعر|Hair Services',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows',makeup:'المكياج والحناء|Makeup & Henna'};
 // [filter, title, note, rows, keywords, premium]
 const C=[
-['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.\nواكس الجسم كامل لا يشمل الوجه.|Available for all skin types, including sensitive skin.\nFull body waxing does NOT include the face.',`نصف اليد|Half Arm|50
+['wax','الواكس|Waxing','متوفر لجميع انواع البشرة بما فيها البشرة الحساسة.|Available for all skin types, including sensitive skin.',`نصف اليد|Half Arm|50
+
 اليد كاملة|Full Arm|200
 نصف الساق|Half Leg|70
 الساق كاملة|Full Leg|140
@@ -16,17 +17,17 @@ const C=[
 صبغ الحواجب|Eyebrow Tinting|50
 تشقير الوجه والحواجب|Face & Eyebrow Bleaching|100
 تشقير الجسم كامل (بدون الوجه)|Full Body Bleaching (excluding face)|400`],
-['thread','الخيط|Threading','',`خيط الشارب|Upper Lip Threading|39
+['thread','الخيط|Threading','',`خيط الشنب|Upper Lip Threading|39
 خيط الوجه كامل|Full Face Threading|80`],
 ['nails','البديكير والمنيكير|Manicure & Pedicure','خدمات المنيكير والبديكير للرجال متوفرة.|Men’s manicure and pedicure services are available.',`باكج منيكير وبديكير عادي|Regular Manicure & Pedicure Package|250
 بديكير عادي (القدمين)|Regular Pedicure (both feet)|150
 منيكير عادي (اليدين)|Regular Manicure (both hands)|100
 طلاء اظافر عادي لليدين|Regular Nail Polish (hands)|20
 طلاء اظافر عادي للقدمين|Regular Nail Polish (feet)|20
-طلاء جلّيش لليدين|Gelish Nail Polish (hands)|100
-طلاء جلّيش للقدمين|Gelish Nail Polish (feet)|100
-فرنش منيكير (اليدين)|French Manicure (hands)|40
-فرنش بديكير (القدمين)|French Pedicure (feet)|40
+طلاء جليش لليدين|Gelish Nail Polish (hands)|100
+طلاء جليش للقدمين|Gelish Nail Polish (feet)|100
+فرنش منيكير (اليدين)|French Manicure (hands)|45
+فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
 تركيب اظافر عادي|Regular Nail Extensions|100
 رسم على الاظافر|Nail Art|15
