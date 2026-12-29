@@ -29,7 +29,7 @@ const C=[
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
 تركيب اظافر عادي|Regular Nail Extensions|100
-رسم على الاظافر|Nail Art|15
+(Nail Polish)رسم على الاظافر|Nail Art|15
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
