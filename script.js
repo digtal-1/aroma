@@ -1,4 +1,4 @@
-// Row: Arabic|English|price|Arabic description|English description
+// Row: Arabic|English|price|Arabic description|English description|search alias (optional)
 // Price: 50 = fixed, 80-150 = range, 250+ = starting from, 10n = per nail
 const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات الشعر|Hair Services',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows',makeup:'المكياج والحناء|Makeup & Henna'};
 // [filter, title, note, rows, keywords, premium]
@@ -29,22 +29,23 @@ const C=[
 فرنش بديكير (القدمين)|French Pedicure (feet)|45
 هارد جل وسوفت جل مع اللون|Hard Gel & Soft Gel with Color|300
 تركيب اظافر عادي|Regular Nail Extensions|100
-(Nail Polish)رسم على الاظافر|Nail Art|15
+رسم على الاظافر Nail Art|Nail Art|15
 علاج البارافين باللافندر (اليدين)|Lavender Paraffin Treatment (hands)|60
 علاج البارافين باللافندر (القدمين)|Lavender Paraffin Treatment (feet)|80
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
-['nails','الباقات الفاخرة|Special Luxury Manicure & Pedicure','',
-[['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${a}|${e} Manicure & Pedicure|${x}\nبديكير ${a}|${e} Pedicure|${y}\nمنيكير ${a}|${e} Manicure|${z}`).join('\n')+`
-بديكير فوتلوجيكس العلاجي|Footlogix Therapeutic Pedicure|200
+['nails','الباقات الفاخرة|Special Luxury Manicure & Pedicure','دللي يديكِ وقدميكِ بأرقى الماركات العالمية.|Treat your hands and feet to world-class luxury brands.',
+[['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${e}|${e} Manicure & Pedicure|${x}|||${a}\nبديكير ${e}|${e} Pedicure|${y}|||${a}\nمنيكير ${e}|${e} Manicure|${z}|||${a}`).join('\n')+`
+بديكير Footlogix العلاجي|Footlogix Therapeutic Pedicure|200|||فوتلوجيكس
 منيكير وبديكير للرجال|Men's Manicure & Pedicure|300|متوفر للرجال|Available for men`,'اظافر مناكير nails luxury',1],
-['face','الفيشيال|Facial Treatments','متوفر للنساء والرجال.|Available for both women and men.',`فيشيال كامل|Full Facial|500|تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Deep cleansing and removal of whiteheads and blackheads
-ميني فيشيال سريع|Mini Express Facial|350
-فيشيال الظهر|Back Facial|350`,'بشرة وجه skin'],
+['face','الفيشيال|Facial Treatments','',`فيشيال كامل – تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Full Facial – Deep cleansing and removal of whiteheads and blackheads|500
+ميني فيشيال سريع Express|Mini Express Facial|350
+فيشيال الظهر|Back Facial|350
+ماسك Casmara الراقي|Luxury Casmara Mask|100|اضافة فاخرة تمنح بشرتكِ لمسة من الانتعاش والنضارة.|A luxurious add-on that leaves your skin feeling fresh and radiant.|كاسمارا Casmera`,'بشرة وجه skin'],
 ['hair','خدمات الشعر|Hair Services','',`تسريحات الشعر|Hairstyles|250-350+
 حشوة لتكثيف الشعر|Hair Padding / Volume Filling|50
 قصات ستايل|Style Haircuts|80-150
 قص شعر الاطفال|Children's Haircuts|40-100
-تشذيب اطراف الشعر|Hair Trimming|50
+تطريف الشعر|Hair Trimming|50
 قص الغرة|Bangs Haircut|49
 سشوار|Blow Dry|80-300+
 صبغ جذور الشعر|Root Hair Coloring|250+
@@ -90,10 +91,10 @@ const C=[
 ['makeup','المكياج والحناء|Makeup & Henna','',`مكياج|Makeup|500
 الدلكة السودانية|Sudanese Dalkah|500|حمام متكامل من خمس خطوات.|Full bath experience consisting of five steps.
 حناء اليد|Hand Henna|100+`]];
-const T={home:'الرئيسية|Home',services:'خدماتنا|Services',about:'من نحن|About Us',contact:'تواصلي معنا|Contact',h1:'لانكِ تستحقين عناية استثنائية|Because You Deserve Exceptional Care',intro:'اكتشفي عالم اروما من العناية والاسترخاء، حيث تجتمع التفاصيل الراقية مع لمسات من الجمال.|Discover the world of Aroma, where exceptional beauty treatments, relaxation, and luxurious care come together.',explore:'استكشفي خدماتنا|Explore Our Services',book:'احجزي موعدك|Book an Appointment',menu:'قائمة الخدمات والاسعار|Services & Price List',empty:'لم نجد خدمة مطابقة. جرّبي كلمة اخرى او اختاري «كل الخدمات».|No matching service. Try another word or choose “All Services”.',
+const T={home:'الرئيسية|Home',services:'خدماتنا|Services',about:'من نحن|About Us',contact:'تواصلي معنا|Contact',h1:'لانكِ تستحقين عناية استثنائية|Because You Deserve Exceptional Care',intro:'امنحي نفسكِ وقتاً للجمال والاسترخاء في عالم اروما، حيث التفاصيل الراقية والعناية التي تليق بكِ. موعدكِ القادم يبدا من هنا.|Give yourself time for beauty and relaxation at Aroma, where elegant details and care made for you come together. Your next appointment starts here.',explore:'استكشفي خدماتنا|Explore Our Services',book:'احجزي موعدكِ الان|Book Your Appointment Now',menu:'قائمة الخدمات والاسعار|Services & Price List',empty:'لم نجد خدمة مطابقة. جرّبي كلمة اخرى او اختاري «كل الخدمات».|No matching service. Try another word or choose “All Services”.',
 tax:'لطفاً وليس امراً: الاسعار ثابتة منعاً للاحراج.\nالاسعار لا تشمل قيمة الضريبة المضافة ولا التوصيل.\nيرجى اضافة 5% للضريبة.|Kindly note: All prices are fixed to avoid any inconvenience.\nPrices exclude VAT and delivery charges.\nAn additional 5% VAT applies.',
-aboutH:'تجربة اروما|The Aroma Experience',aboutP:'كما يسعدنا بتوفير العوامل التي تساعد على استرخاء العميلة: الشموع، الروائح العطرة، والاضاءات الهادئة الخفيفة.\nنسعى لخدمة الزبائن باقصى معايير الجودة، وذلك بارقى المنتجات العالمية التي تناسب زبائننا الكرام.\nنضمن لكم جودة العمل باذن الله.|We are delighted to create a relaxing atmosphere for our clients through candles, beautiful fragrances, and soft ambient lighting.\nWe strive to serve our clients with the highest standards of quality, using carefully selected international products.\nYour satisfaction and experience are important to us.',
-insta:'تابعينا على انستغرام للاطلاع على احدث خدماتنا وعروضنا.|Follow us on Instagram for our latest services and updates.'};
+aboutH:'تجربة اروما|The Aroma Experience',aboutP:'في اروما نهيئ لكِ اجواءً تنسيكِ تعب يومكِ: شموع، وروائح عطرة، واضاءة هادئة.\nنحرص على خدمتكِ باعلى معايير الجودة وبارقى المنتجات العالمية التي تناسبكِ.\nنضمن لكِ جودة العمل باذن الله، ويسعدنا استقبالكِ.|At Aroma, candles, beautiful fragrances and soft lighting help you leave the day behind.\nWe serve you to the highest standards of quality, using carefully selected international products.\nWe look forward to welcoming you.',
+insta:'تابعينا على انستغرام لتكوني اول من يعرف عن جديد خدماتنا وعروضنا.|Follow us on Instagram to be the first to hear about our new services and offers.'};
 const V='🕯 الشموع|🕯 Candles,❀ الروائح العطرة|❀ Fragrances,☾ اجواء الاسترخاء|☾ Relaxing atmosphere,✦ منتجات راقية|✦ Premium products,♡ عناية احترافية|♡ Professional care'.split(',');
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 let L=0,cat='all';
