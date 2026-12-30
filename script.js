@@ -1,4 +1,4 @@
-// Row: Arabic|English|price|Arabic description|English description|search alias (optional)
+// Row: Arabic|English|price|Arabic description|English description|search alias|add-on Arabic|add-on English|add-on price|add-on note Arabic|add-on note English (last 6 optional)
 // Price: 50 = fixed, 80-150 = range, 250+ = starting from, 10n = per nail
 const F={all:'كل الخدمات|All Services',wax:'الواكس والتشقير|Waxing & Bleaching',thread:'الخيط|Threading',nails:'المنيكير والبديكير|Manicure & Pedicure',face:'الفيشيال|Facial Treatments',hair:'خدمات الشعر|Hair Services',treat:'علاجات الشعر|Hair Treatments',massage:'المساج|Massage',bath:'الحمامات المغربية|Moroccan Baths',lash:'الرموش والحواجب|Eyelashes & Eyebrows',makeup:'المكياج والحناء|Makeup & Henna'};
 // [filter, title, note, rows, keywords, premium]
@@ -35,12 +35,11 @@ const C=[
 علاج الكولاجين (اليدين والقدمين)|Collagen Treatment (hands and feet)|80`,'اظافر مناكير nails'],
 ['nails','الباقات الفاخرة|Special Luxury Manicure & Pedicure','دللي يديكِ وقدميكِ بأرقى الماركات العالمية.|Treat your hands and feet to world-class luxury brands.',
 [['جو مالون','Jo Malone',400,250,150],['لوكسيتان',"L'Occitane",350,200,150],['ذا بودي شوب','The Body Shop',300,180,120],['شانيل','Chanel',400,250,150],['ديور','Dior',400,250,150]].map(([a,e,x,y,z])=>`منيكير وبديكير ${e}|${e} Manicure & Pedicure|${x}|||${a}\nبديكير ${e}|${e} Pedicure|${y}|||${a}\nمنيكير ${e}|${e} Manicure|${z}|||${a}`).join('\n')+`
-بديكير Footlogix العلاجي|Footlogix Therapeutic Pedicure|200|||فوتلوجيكس
+بديكير Foot Logic|Foot Logic Pedicure|200|||فوتلوجيكس Footlogix
 منيكير وبديكير للرجال|Men's Manicure & Pedicure|300|متوفر للرجال|Available for men`,'اظافر مناكير nails luxury',1],
-['face','الفيشيال|Facial Treatments','',`فيشيال كامل – تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Full Facial – Deep cleansing and removal of whiteheads and blackheads|500
+['face','الفيشيال|Facial Treatments','',`فيشيال كامل – تنظيف عميق وازالة الرؤوس البيضاء والسوداء|Full Facial – Deep cleansing and removal of whiteheads and blackheads|500|||كاسمارا Casmera|ماسك Casmara الراقي|Luxury Casmara Mask|100|اضافة فاخرة تمنح بشرتكِ لمسة من الانتعاش والنضارة.|A luxurious add-on that leaves your skin feeling fresh and radiant.
 ميني فيشيال سريع Express|Mini Express Facial|350
-فيشيال الظهر|Back Facial|350
-ماسك Casmara الراقي|Luxury Casmara Mask|100|اضافة فاخرة تمنح بشرتكِ لمسة من الانتعاش والنضارة.|A luxurious add-on that leaves your skin feeling fresh and radiant.|كاسمارا Casmera`,'بشرة وجه skin'],
+فيشيال الظهر|Back Facial|350`,'بشرة وجه skin'],
 ['hair','خدمات الشعر|Hair Services','',`تسريحات الشعر|Hairstyles|250-350+
 حشوة لتكثيف الشعر|Hair Padding / Volume Filling|50
 قصات ستايل|Style Haircuts|80-150
@@ -52,25 +51,25 @@ const C=[
 هايلايت|Highlights|250+
 سحب لون الشعر|Hair Color Removal / Bleaching|350+
 رنساج (تونر)|Hair Rinsage / Color Toner|150-350|وهو توحيد لون الشعر.|Used to unify and balance hair color.
-حمام زيت علاجي|Therapeutic Oil Bath|150
-علاجات طبيعية عضوية للشعر|Natural Organic Hair Treatments|150
+حمام زيت|Oil Bath|150
+خلطات علاجية Organic للشعر|Organic Therapeutic Hair Mixtures|150
 حناء علاجية للشعر|Therapeutic Hair Henna|150-350|حسب طول الشعر|Depending on hair length`,'قص صبغة haircut color'],
-['treat','علاجات الشعر|Hair Treatments','المورمو هو الاكثر طلباً لعلاجات الشعر.|Mormo is our most requested hair treatment.',`علاج فروة الراس المعرضة للقشرة|Treatment for dandruff-prone scalp|250-500|سعر الجلسة|Price per session
+['treat','علاجات الشعر|Hair Treatments','المورمو هو الاكثر طلباً لعلاجات الشعر.|Mormo is our most requested hair treatment.',`علاج القشرة|Dandruff Treatment|250-500|سعر الجلسة|Price per session
 علاج فروة الراس الدهنية|Treatment for oily scalp|250-500|سعر الجلسة|Price per session
 علاج تساقط الشعر|Treatment for hair loss|250-500|سعر الجلسة|Price per session
 علاج الشعر التالف والمتقصف والضعيف جداً|Treatment for damaged, split and severely weakened hair|250-500|سعر الجلسة|Price per session
-علاج شوارزكوف|Schwarzkopf Treatment|300
+معالج شوارسكوف|Schwarzkopf Treatment|300|||شوارزكوف
 علاج لوريال|L'Oréal Treatment|250
 غسيل شعر عادي|Regular Hair Wash|100
-غسيل شعر خاص|Special Hair Wash|150
-سكراب الشعر|Hair Scrub|200
-ديتوكس الشعر|Hair Detox|350
+غسيل شعر Special|Special Hair Wash|150
+سكراب فروة الرأس للتنظيف العميق|Deep Cleansing Scalp Scrub|200
+ديتوكس الشعر|Hair Detox|350|تنظيف عميق يخلّص شعركِ وفروة رأسكِ من تراكم الزيوت وبقايا المستحضرات، ليمنحكِ انتعاشاً وخفة تشعرين بها. دللي شعركِ واحجزي جلستكِ.|A deep cleanse that clears oil and product build-up from your hair and scalp, leaving them feeling fresh and light. Treat your hair and book your session.
 بروتين الشعر|Hair Protein Treatment|700+|المنتج المتوفر لدينا قوي جداً، خالي من اي روائح، ويوجد بروتين خاص للاطفال.|Our available protein treatment is fragrance-free. A special protein treatment for children is also available.`,'مورمو Mormo'],
 ['massage','انواع المساج|Massage','مدة المساج الاساسية: 60 دقيقة (مساج الفنتوزا: ساعة ونصف).\nلا يوجد مساج للجسم كامل مدته 30 دقيقة.|Standard massage duration: 60 minutes (Ventosa: 90 minutes).\nThere is no 30-minute full-body massage.',`مساج ريلاكس عادي|Regular Relax Massage|280
 مساج الاحجار البركانية الساخنة|Hot Volcanic Stone Massage|330
 المساج الليمفاوي|Lymphatic Massage|330|يفضّل عمل عدة جلسات، حيث انه لا تظهر النتيجة من جلسة واحدة، فهو مساج علاجي بحت.|Multiple sessions are recommended by the spa, as results may not be apparent after just one session.
 مساج التقشير|Exfoliating Massage|330
-المساج التايلندي بالاعشاب الساخنة|Thai Hot Herbal Massage|380|هو مساج علاجي 100%.|A traditional therapeutic-style massage using warm herbal compresses.
+المساج التايلندي بالاعشاب الساخنة|Thai Hot Herbal Massage|400|هو مساج علاجي 100%.|A traditional therapeutic-style massage using warm herbal compresses.
 مساج ازالة سوائل الجسم|Body Fluid Removal Massage|330
 مساج الحامل|Pregnancy Massage|330
 مساج تحفيز الولادة|Labor Stimulation Massage|330
@@ -84,8 +83,8 @@ const C=[
 حمام العروس|Bridal Bath|500|تنظيف عميق للبشرة\nماسكات للجسم والبشرة\nزيوت للتفتيح والترطيب والنضارة\n7 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر|Deep skin cleansing\nBody and skin masks\nBrightening, moisturizing and radiance oils\n7 body mixtures\n3 facial masks\n1 hair mask
 الحمام الملكي|Royal Bath|700|10 خلطات للجسم\n3 ماسكات للوجه\nماسك للشعر\nمساج خفيف اثناء وضع الخلطات\nلوشن للجسم كامل بعد الحمام\nسشوار للشعر بعد الحمام|10 body mixtures\n3 facial masks\n1 hair mask\nLight massage during the application of mixtures\nFull-body lotion after the bath\nHair blow-dry after the bath
 الليفة المغربية الاصلية|Original Moroccan Loofah|50|متوفرة لدينا الليفة المغربية الاصلية التي تدوم لديك لعدة سنوات.|Authentic Moroccan exfoliating loofah, designed for long-lasting use.`,'حمام مغربي hammam'],
-['lash','الرموش والحواجب|Eyelashes & Eyebrows','',`رفع الرموش|Eyelash Lifting|350
-رفع الحواجب|Eyebrow Lifting|350
+['lash','الرموش والحواجب|Eyelashes & Eyebrows','',`رفع الرموش Eyelash Lifting|Eyelash Lifting|350
+رفع الحواجب Eyebrow Lifting|Eyebrow Lifting|350
 تركيب رموش اسبوعي|Weekly Eyelash Extensions|150
 تركيب رموش شهري|Monthly Eyelash Extensions|300-350`],
 ['makeup','المكياج والحناء|Makeup & Henna','',`مكياج|Makeup|500
@@ -102,8 +101,10 @@ const t=s=>s.split('|')[L];
 const norm=s=>s.toLowerCase().replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640'’]/g,'').replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/[\u0649\u0626]/g,'\u064A').replace(/\u0624/g,'\u0648').replace(/[\u0660-\u0669]/g,d=>d.charCodeAt(0)-0x660);
 const wa=m=>'https://wa.me/971544450244'+(m?'?text='+encodeURIComponent(m):'');
 const money=(p,k=1)=>{const from=p.includes('+');let s=p.replace(/[+n]/g,'').split('-').map(n=>+(n*k).toFixed(2)).join(L?'–':' الى ');return(from?(L?'From ':'يبدا من '):'')+s+(L?' AED':' درهم')+(p.includes('n')?(L?' per nail':' للظفر'):'')};
-function item(row){const[a,e,p,da,de]=row.split('|'),n=L?e:a,d=(L?de:da)||'';
-return`<article class="item"><div class="top"><span>${n}</span><span class="price">${money(p)}</span></div><div class="desc">${d.replace(/\\n/g,'\n')}</div><div class="acts"><button class="calc" aria-expanded="false">${L?'With VAT':'مع الضريبة'}</button></div><div class="vat" hidden>${L?'Price':'السعر'}: ${money(p)}<br>${L?'VAT (5%)':'الضريبة (5%)'}: ${money(p,.05)}<br><b>${L?'Total':'الاجمالي'}: ${money(p,1.05)}</b></div></article>`}
+function item(row){const[a,e,p,da,de,,xa,xe,xp,xda,xde]=row.split('|'),n=L?e:a,d=(L?de:da)||'',x=L?xe:xa;
+const add=xp?`<div class="addon" style="margin:8px 0;padding:8px 12px;border-radius:10px;border-inline-start:3px solid currentColor;background:rgba(128,128,128,.12)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>＋ ${x}</b><span>${money(xp)}</span></div><small>${L?xde:xda}</small></div>`:'';
+const addVat=xp?`<br>${L?'Total with':'الاجمالي مع'} ${x}: ${money(String(+p+ +xp),1.05)}`:'';
+return`<article class="item"><div class="top"><span>${n}</span><span class="price">${money(p)}</span></div><div class="desc">${d.replace(/\\n/g,'\n')}</div>${add}<div class="acts"><button class="calc" aria-expanded="false">${L?'With VAT':'مع الضريبة'}</button></div><div class="vat" hidden>${L?'Price':'السعر'}: ${money(p)}<br>${L?'VAT (5%)':'الضريبة (5%)'}: ${money(p,.05)}<br><b>${L?'Total':'الاجمالي'}: ${money(p,1.05)}</b>${addVat}</div></article>`}
 function list(){const qEl=$('#q'),listEl=$('#list'),emptyEl=$('#empty'),clearEl=$('#clear');
 if(!listEl)return;
 const words=qEl?norm(qEl.value).split(/\s+/).filter(Boolean).map(w=>w.replace(/^ال(?=..)/,'')):[];
