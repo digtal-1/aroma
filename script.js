@@ -73,6 +73,7 @@ const C=[
 بروتين الشعر|Hair Protein Treatment|700+|المنتج المتوفر لدينا قوي جداً، خالي من اي روائح، ويوجد بروتين خاص للاطفال.|Our available protein treatment is fragrance-free. A special protein treatment for children is also available.`,'مورمو Mormo'],
 ['massage','انواع المساج|Massage','مدة المساج الاساسية: 60 دقيقة (مساج الفنتوزا: ساعة ونصف).\nلا يوجد مساج للجسم كامل مدته 30 دقيقة.|Standard massage duration: 60 minutes (Ventosa: 90 minutes).\nThere is no 30-minute full-body massage.',`مساج ريلاكس عادي|Regular Relax Massage|280
 مساج الاحجار البركانية الساخنة|Hot Volcanic Stone Massage|330
+مساج الاكواب المتحركة|Moving Cupping Massage|380|المدة: ساعة|Duration: 60 minutes
 المساج الليمفاوي|Lymphatic Massage|330|يفضّل عمل عدة جلسات، حيث انه لا تظهر النتيجة من جلسة واحدة، فهو مساج علاجي بحت.|Multiple sessions are recommended by the spa, as results may not be apparent after just one session.
 مساج التقشير|Exfoliating Massage|330
 المساج التايلندي بالاعشاب الساخنة|Thai Hot Herbal Massage|400|هو مساج علاجي 100%.|A traditional therapeutic-style massage using warm herbal compresses.
